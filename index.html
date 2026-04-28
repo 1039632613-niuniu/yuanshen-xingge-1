@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>原神风系角色人格测试</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="fantasy-bg" id="app-root">
+      <span class="cecelia-dot" aria-hidden="true">✿</span>
+      <div class="wind-feather" aria-hidden="true"></div>
+      <div class="windmill-sil" aria-hidden="true"></div>
+
+      <!-- 开始页 -->
+      <section class="page shell" id="screen-start" aria-label="开始">
+        <div class="glass-card glass-card--hero">
+          <div class="hero-band">
+            <p class="eyebrow" id="meta-en">ANEMO · 风系角色原型</p>
+            <h1 class="title-glow" id="meta-title">原神风系角色人格测试</h1>
+          </div>
+          <div class="card-body">
+            <p class="lede" id="meta-welcome"></p>
+            <p class="fineprint" id="meta-disclaimer"></p>
+            <button type="button" class="btn-cta" id="btn-start">开 始 测 试</button>
+            <p class="note">每题为单选题 · 选项分值为 A=1、B=2、C=3、D=4 分，总分 10–40 分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 题目页 -->
+      <section class="page shell is-hidden" id="screen-quiz" aria-label="测试">
+        <div class="glass-card">
+          <div class="quiz-top">
+            <span class="quiz-label" id="quiz-index-label">第 1 题</span>
+            <span class="quiz-fraction" id="quiz-fraction">01 / 10</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="step-dots" id="step-dots" aria-hidden="true"></div>
+          <h2 class="question-text" id="question-text"></h2>
+          <ul class="options" id="options"></ul>
+          <div class="nav-row">
+            <button type="button" class="linkish" id="btn-prev" disabled>← 上一题</button>
+            <span class="autosave" id="autosave-hint">轻点选项即进入下一题</span>
+          </div>
+        </div>
+        <p class="bottom-hint is-hidden" id="calculating-hint">正在计算……</p>
+      </section>
+
+      <!-- 结果页 -->
+      <section class="page shell is-hidden" id="screen-result" aria-label="结果">
+        <div class="share-card" id="share-card">
+          <div class="share-hdr">
+            <span class="share-brand" id="result-brand">原神风系角色人格测试</span>
+            <span class="share-flower" aria-hidden="true">✿</span>
+          </div>
+          <p class="result-k">你的结果</p>
+          <h2 class="result-name" id="result-name"></h2>
+          <p class="result-range" id="result-range"></p>
+          <p class="result-tags" id="result-tags"></p>
+          <div class="result-body" id="result-body"></div>
+        </div>
+        <p class="result-foot">正在替你翻阅那些更像你的人物侧影……</p>
+        <div class="result-actions">
+          <button type="button" class="btn-cta" id="btn-share">生成长图（便于长按保存）</button>
+          <p class="share-tip is-hidden" id="share-tip">若下方未出现图片，可直接手机截屏本页</p>
+          <div class="share-output is-hidden" id="share-output-wrap">
+            <p class="long-press">长按图片保存到相册</p>
+            <img class="share-img" id="share-img" alt="测试结果长图" />
+          </div>
+          <button type="button" class="btn-ghost" id="btn-retry">再测一次</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha256-rufLFK07qmxBmGT4mO+UPyR/4OznT77bFAKEf+CPvCs=" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="./app.js"></script>
+  </body>
+</html>

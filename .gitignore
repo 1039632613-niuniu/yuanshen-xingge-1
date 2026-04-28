@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+*.log
+# 本地资料，不必进仓库
+*.pdf
+*.docx
+/1.jpg
